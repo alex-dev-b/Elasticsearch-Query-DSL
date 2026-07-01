@@ -1,0 +1,281 @@
+POST documents-books-v1/_search?explain=false
+{
+  "_source": ["description" , "title"],
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "description": {
+              "value": "javascript"
+            }
+          }
+        },
+        {
+          "term": {
+            "title": {
+              "value": "javascript",
+              "boost": 100
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+1. must + filter
+
+POST documents-books-v1/_search?explain=false
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "description": {
+              "value": "javascript"
+            }
+          }
+        },
+        {
+          "term": {
+            "subtitle": {
+              "value": "web"
+            }
+          }
+        }
+      ],
+      "filter": [
+        {
+          "range": {
+            "published": {
+              "gte": "2012-07-01T00:00:00.000Z",
+              "lte": "2023-12-01T00:00:00.000Z"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+2. + must_not
+
+POST documents-books-v1/_search?explain=false
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "description": {
+              "value": "javascript"
+            }
+          }
+        },
+        {
+          "term": {
+            "subtitle": {
+              "value": "web"
+            }
+          }
+        }
+      ],
+      "filter": [
+        {
+          "range": {
+            "published": {
+              "gte": "2012-07-01T00:00:00.000Z",
+              "lte": "2023-12-01T00:00:00.000Z"
+            }
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "term": {
+            "description": {
+              "value": "experience"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+3. + sort
+
+POST documents-books-v1/_search?explain=false
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "description": {
+              "value": "javascript"
+            }
+          }
+        },
+        {
+          "term": {
+            "subtitle": {
+              "value": "web"
+            }
+          }
+        }
+      ],
+      "filter": [
+        {
+          "range": {
+            "published": {
+              "gte": "2012-07-01T00:00:00.000Z",
+              "lte": "2023-12-01T00:00:00.000Z"
+            }
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "term": {
+            "description": {
+              "value": "experience"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sort": [
+    {
+      "onstock": {
+        "order": "desc"
+      }
+    },
+    {
+      "_score": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+
+4. + should
+
+POST documents-books-v1/_search?explain=false
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "description": {
+              "value": "javascript"
+            }
+          }
+        },
+        {
+          "term": {
+            "subtitle": {
+              "value": "web"
+            }
+          }
+        }
+      ],
+      "filter": [
+        {
+          "range": {
+            "published": {
+              "gte": "2012-07-01T00:00:00.000Z",
+              "lte": "2023-12-01T00:00:00.000Z"
+            }
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "term": {
+            "description": {
+              "value": "experience"
+            }
+          }
+        }
+      ],
+      "should": [
+        {
+          "term": {
+            "instock": {
+              "value": "true",
+              "boost": 200
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+5. + minimum_should_match
+
+POST documents-books-v1/_search?explain=false
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "description": {
+              "value": "javascript"
+            }
+          }
+        },
+        {
+          "term": {
+            "subtitle": {
+              "value": "web"
+            }
+          }
+        }
+      ],
+      "filter": [
+        {
+          "range": {
+            "published": {
+              "gte": "2012-07-01T00:00:00.000Z",
+              "lte": "2023-12-01T00:00:00.000Z"
+            }
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "term": {
+            "description": {
+              "value": "experience"
+            }
+          }
+        }
+      ],
+      "should": [
+        {
+          "term": {
+            "instock": {
+              "value": "true",
+              "boost": 200
+            }
+          }
+        },
+        {
+          "term": {
+            "title": {
+              "value": "spiderman"
+            }
+          }
+        }
+      ],
+      "minimum_should_match": 2
+    }
+  }
+}
