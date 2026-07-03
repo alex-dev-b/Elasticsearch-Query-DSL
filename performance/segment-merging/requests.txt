@@ -1,0 +1,317 @@
+
+GET _cat/segments/mylogs-apache-v2-2022.08.11?v
+
+POST /mylogs-apache-v2-2022.08.11/_forcemerge?max_num_segments=1&flush=true
+
+PUT mylogs-apache-v8-2022.08.11
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1,
+    "soft_deletes.enabled" : false
+  },
+  "mappings" : {
+    "_source": {
+      "enabled": false
+    }, 
+      "properties" : {
+        "@timestamp" : {
+          "type" : "date"
+        },
+        "@version" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "agent" : {
+          "type" : "text"
+        },
+        "auth" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "bytes" : {
+          "type" : "long"
+        },
+        "clientip" : {
+          "type" : "ip"
+        },
+        "geoip" : {
+          "properties" : {
+            "city_name" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "continent_code" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "country_code2" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "country_code3" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "country_name" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "dma_code" : {
+              "type" : "long"
+            },
+            "ip" : {
+              "type" : "text",
+              "index" : false
+            },
+            "latitude" : {
+              "type" : "float"
+            },
+            "location" : {
+              "type" : "geo_point"
+            },
+            "longitude" : {
+              "type" : "float"
+            },
+            "postal_code" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "region_code" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "region_name" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "timezone" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "host" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "httpversion" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "ident" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "path" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "rawrequest" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "referrer" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "request" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "response" : {
+          "type" : "integer"
+        },
+        "tags" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "type" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "verb" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        }
+      }
+    }
+}
+
+
+PUT mylogs-apache-v9-2022.08.11
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1,
+    "soft_deletes.enabled" : false
+  },
+  "mappings" : {
+    "_source": {
+      "excludes": ["agent"]
+    }, 
+      "properties" : {
+        "@timestamp" : {
+          "type" : "date"
+        },
+        "@version" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "agent" : {
+          "type" : "text"
+        },
+        "auth" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "bytes" : {
+          "type" : "long"
+        },
+        "clientip" : {
+          "type" : "ip"
+        },
+        "geoip" : {
+          "properties" : {
+            "city_name" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "continent_code" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "country_code2" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "country_code3" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "country_name" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "dma_code" : {
+              "type" : "long"
+            },
+            "ip" : {
+              "type" : "text",
+              "index" : false
+            },
+            "latitude" : {
+              "type" : "float"
+            },
+            "location" : {
+              "type" : "geo_point"
+            },
+            "longitude" : {
+              "type" : "float"
+            },
+            "postal_code" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "region_code" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "region_name" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            },
+            "timezone" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "host" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "httpversion" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "ident" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "path" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "rawrequest" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "referrer" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "request" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "response" : {
+          "type" : "integer"
+        },
+        "tags" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "type" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        },
+        "verb" : {
+          "type" : "keyword",
+          "ignore_above" : 256
+        }
+      }
+    }
+}
+
+
+POST /_reindex?wait_for_completion=true
+{
+  "conflicts" : "proceed",
+  "source": {
+    "index": "mylogs-apache-v2-2022.08.11"
+  },
+  "dest": {
+    "index": "mylogs-apache-v8-2022.08.11"
+  }
+}
+
+POST /_reindex?wait_for_completion=true
+{
+  "conflicts" : "proceed",
+  "source": {
+    "index": "mylogs-apache-v2-2022.08.11"
+  },
+  "dest": {
+    "index": "mylogs-apache-v9-2022.08.11"
+  }
+}
+
+POST /mylogs-apache-v8-2022.08.11/_forcemerge?max_num_segments=1&flush=true
+
+POST /mylogs-apache-v9-2022.08.11/_forcemerge?max_num_segments=1&flush=true
+
+GET _cat/indices?v&s=index&index=*apache*2022.08.11*
+
+GET mylogs-apache-v8-2022.08.11/_search
+
