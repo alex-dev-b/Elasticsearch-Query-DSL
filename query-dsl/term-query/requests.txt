@@ -1,0 +1,11 @@
+GET /_search
+{
+  "query": {
+    "term": {
+      "agent": {
+        "value": "mozilla",
+        "boost": 1.0
+      }
+    }
+  }
+}
